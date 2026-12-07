@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { supabase } from "./lib/supabase";
 import "./App.css";
 
 const products = {
@@ -199,9 +200,143 @@ export default function App() {
   const [weekStart, setWeekStart] = useState(() => mondayOf(new Date()));
   const [suggestionMessage, setSuggestionMessage] = useState("");
 
+  // Supabase Auth & cloud sync state
+  const [session, setSession] = useState(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [authBusy, setAuthBusy] = useState(false);
+  const [authError, setAuthError] = useState("");
+  const [authNotice, setAuthNotice] = useState("");
+  const [loadedUserId, setLoadedUserId] = useState(null);
+  const [syncStatus, setSyncStatus] = useState("");
+  const [syncError, setSyncError] = useState("");
+  const skipNextSaveRef = useRef(false);
+
+  // Open Prices search state
+  const [priceQuery, setPriceQuery] = useState("");
+  const [priceResults, setPriceResults] = useState([]);
+  const [priceLoading, setPriceLoading] = useState(false);
+  const [priceError, setPriceError] = useState("");
+  const [priceSearched, setPriceSearched] = useState(false);
+  const [targetProductId, setTargetProductId] = useState("oats");
+  const [priceNotice, setPriceNotice] = useState("");
+  const priceSearchRef = useRef(null);
+
+  const userId = session?.user?.id ?? null;
+
+  // Keep localStorage updated as a local fallback
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ budget, prices, plan }));
   }, [budget, prices, plan]);
+
+  // Listen for Supabase Auth session changes
+  useEffect(() => {
+    let active = true;
+
+    supabase.auth.getSession().then(({ data }) => {
+      if (!active) return;
+      setSession(data.session ?? null);
+      setAuthReady(true);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession ?? null);
+      setAuthReady(true);
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  // Load saved plan from Supabase user_plans when logged in
+  useEffect(() => {
+    if (!userId) {
+      setLoadedUserId(null);
+      setSyncStatus("");
+      setSyncError("");
+      return;
+    }
+
+    let cancelled = false;
+
+    async function loadUserPlan() {
+      setSyncStatus("loading");
+      setSyncError("");
+
+      const { data, error } = await supabase
+        .from("user_plans")
+        .select("budget, prices, plan")
+        .eq("user_id", userId)
+        .maybeSingle();
+
+      if (cancelled) return;
+
+      if (error) {
+        setSyncStatus("error");
+        setSyncError(error.message);
+        return;
+      }
+
+      if (data) {
+        skipNextSaveRef.current = true;
+        setBudget(Number(data.budget ?? 100));
+        setPrices(
+          data.prices && typeof data.prices === "object" ? data.prices : {},
+        );
+        setPlan(normalizePlan(data.plan));
+        setSyncStatus("saved");
+      } else {
+        // Brand-new account: allow auto-save to create the first row
+        skipNextSaveRef.current = false;
+      }
+
+      setLoadedUserId(userId);
+    }
+
+    loadUserPlan();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
+  // Debounced auto-save to Supabase user_plans
+  useEffect(() => {
+    if (!userId || loadedUserId !== userId) return;
+
+    if (skipNextSaveRef.current) {
+      skipNextSaveRef.current = false;
+      return;
+    }
+
+    setSyncStatus("saving");
+    setSyncError("");
+
+    const timer = setTimeout(async () => {
+      const numericBudget = Number(budget);
+      const { error } = await supabase.from("user_plans").upsert({
+        user_id: userId,
+        budget: Number.isFinite(numericBudget) ? numericBudget : 0,
+        prices,
+        plan,
+        updated_at: new Date().toISOString(),
+      });
+
+      if (error) {
+        setSyncStatus("error");
+        setSyncError(error.message);
+      } else {
+        setSyncStatus("saved");
+      }
+    }, 600);
+
+    return () => clearTimeout(timer);
+  }, [userId, loadedUserId, budget, prices, plan]);
 
   const days = useMemo(
     () =>
@@ -229,6 +364,123 @@ export default function App() {
     .map((id) => meals.find((meal) => meal.id === id))
     .filter(Boolean);
   const totalKcal = plannedMeals.reduce((sum, meal) => sum + meal.kcal, 0);
+
+  async function handleSignIn(event) {
+    event.preventDefault();
+    setAuthError("");
+    setAuthNotice("");
+
+    if (!email.trim() || !password) {
+      setAuthError("Syötä sähköposti ja salasana.");
+      return;
+    }
+
+    setAuthBusy(true);
+    const { error } = await supabase.auth.signInWithPassword({
+      email: email.trim(),
+      password,
+    });
+    setAuthBusy(false);
+
+    if (error) {
+      setAuthError(error.message);
+    } else {
+      setPassword("");
+    }
+  }
+
+  async function handleSignUp() {
+    setAuthError("");
+    setAuthNotice("");
+
+    if (!email.trim() || password.length < 6) {
+      setAuthError("Syötä sähköposti ja vähintään 6 merkin salasana.");
+      return;
+    }
+
+    setAuthBusy(true);
+    const { data, error } = await supabase.auth.signUp({
+      email: email.trim(),
+      password,
+    });
+    setAuthBusy(false);
+
+    if (error) {
+      setAuthError(error.message);
+      return;
+    }
+
+    setPassword("");
+    if (!data.session) {
+      setAuthNotice(
+        "Tili luotu! Vahvista sähköpostisi tai poista Confirm email käytöstä Supabasessa.",
+      );
+    }
+  }
+
+  async function handleSignOut() {
+    setAuthError("");
+    setAuthNotice("");
+    await supabase.auth.signOut();
+  }
+
+  async function searchOpenPrices(rawTerm) {
+    const term = rawTerm.trim();
+    setPriceNotice("");
+
+    if (!term) {
+      setPriceResults([]);
+      setPriceSearched(false);
+      setPriceError("");
+      return;
+    }
+
+    setPriceLoading(true);
+    setPriceError("");
+    setPriceSearched(true);
+
+    const { data, error } = await supabase
+      .from("open_prices")
+      .select("id, product_name, price, price_per, currency, date")
+      .ilike("product_name", `%${term}%`)
+      .order("date", { ascending: false })
+      .limit(15);
+
+    if (error) {
+      setPriceError(error.message);
+      setPriceResults([]);
+    } else {
+      setPriceResults(data ?? []);
+    }
+
+    setPriceLoading(false);
+  }
+
+  function handlePriceSearchSubmit(event) {
+    event.preventDefault();
+    searchOpenPrices(priceQuery);
+  }
+
+  function searchForProduct(productId, productName) {
+    const cleanQuery = productName.split(",")[0].trim();
+    setTargetProductId(productId);
+    setPriceQuery(cleanQuery);
+    searchOpenPrices(cleanQuery);
+    priceSearchRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+    });
+  }
+
+  function applyOpenPrice(row) {
+    const parsed = Number(row.price);
+    if (!Number.isFinite(parsed) || parsed < 0) return;
+
+    updatePrice(targetProductId, parsed);
+    setPriceNotice(
+      `Päivitettiin tuotteen ${products[targetProductId].name} hinnaksi ${euro(parsed)} (${row.product_name}).`,
+    );
+  }
 
   function changeWeek(offset) {
     setWeekStart((current) => {
@@ -328,8 +580,88 @@ export default function App() {
     }
   }
 
+  const syncLabel =
+    syncStatus === "loading"
+      ? "Ladataan pilvestä..."
+      : syncStatus === "saving"
+        ? "Tallennetaan..."
+        : syncStatus === "saved"
+          ? "Tallennettu pilveen"
+          : syncStatus === "error"
+            ? `Tallennusvirhe: ${syncError}`
+            : "";
+
   return (
     <main className="app">
+      <section className="account-bar" aria-label="Käyttäjätili">
+        {!authReady ? (
+          <span className="muted">Tarkistetaan kirjautumista...</span>
+        ) : session ? (
+          <div className="account-signed-in">
+            <div>
+              <strong>{session.user.email}</strong>
+              {syncLabel && (
+                <span
+                  className={`sync-pill ${syncStatus === "error" ? "sync-error" : ""}`}
+                >
+                  {syncLabel}
+                </span>
+              )}
+            </div>
+            <button className="secondary" onClick={handleSignOut}>
+              Kirjaudu ulos
+            </button>
+          </div>
+        ) : (
+          <form className="auth-form" onSubmit={handleSignIn}>
+            <div className="auth-copy">
+              <strong>Tallenna suunnitelma tilille</strong>
+              <span className="muted">
+                Kirjaudu tai luo tili synkronoidaksesi viikkosuunnitelman.
+              </span>
+            </div>
+            <div className="auth-controls">
+              <input
+                type="email"
+                placeholder="Sähköposti"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                autoComplete="email"
+              />
+              <input
+                type="password"
+                placeholder="Salasana (väh. 6 merkkiä)"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                autoComplete="current-password"
+              />
+              <button className="primary" type="submit" disabled={authBusy}>
+                Kirjaudu
+              </button>
+              <button
+                className="secondary"
+                type="button"
+                disabled={authBusy}
+                onClick={handleSignUp}
+              >
+                Luo tili
+              </button>
+            </div>
+          </form>
+        )}
+
+        {authError && (
+          <p className="auth-feedback auth-error" role="alert">
+            {authError}
+          </p>
+        )}
+        {authNotice && (
+          <p className="auth-feedback" role="status">
+            {authNotice}
+          </p>
+        )}
+      </section>
+
       <header className="top">
         <div>
           <p className="eyebrow">ARKI · VIIKKOSUUNNITTELU</p>
@@ -513,22 +845,33 @@ export default function App() {
                     <td>{item.pack} g</td>
                     <td>{item.packs} kpl</td>
                     <td>
-                      <label className="price-input">
-                        <input
-                          aria-label={`${item.name}: arviohinta pakkaukselle`}
-                          type="number"
-                          min="0"
-                          step="0.01"
-                          value={(
-                            prices[item.productId] ??
-                            products[item.productId].price
-                          ).toFixed(2)}
-                          onChange={(event) =>
-                            updatePrice(item.productId, event.target.value)
+                      <div className="price-cell">
+                        <label className="price-input">
+                          <input
+                            aria-label={`${item.name}: arviohinta pakkaukselle`}
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            value={(
+                              prices[item.productId] ??
+                              products[item.productId].price
+                            ).toFixed(2)}
+                            onChange={(event) =>
+                              updatePrice(item.productId, event.target.value)
+                            }
+                          />
+                          €
+                        </label>
+                        <button
+                          className="text-button"
+                          type="button"
+                          onClick={() =>
+                            searchForProduct(item.productId, item.name)
                           }
-                        />
-                        €
-                      </label>
+                        >
+                          Hae
+                        </button>
+                      </div>
                     </td>
                     <td>{euro(item.total)}</td>
                   </tr>
@@ -537,6 +880,84 @@ export default function App() {
             </table>
           </div>
         )}
+
+        <div className="open-prices-box" ref={priceSearchRef}>
+          <div className="open-prices-header">
+            <div>
+              <h3>Hae hintoja Open Prices -tietokannasta</h3>
+              <p className="muted">
+                Hae Suomessa kirjattuja tuotteita ja päivitä raaka-aineen hinta
+                yhdellä klikkauksella.
+              </p>
+            </div>
+          </div>
+
+          <form className="open-prices-form" onSubmit={handlePriceSearchSubmit}>
+            <input
+              type="search"
+              placeholder="Esim. vehnäjauho, banaani, lohifilee..."
+              value={priceQuery}
+              onChange={(event) => setPriceQuery(event.target.value)}
+            />
+            <select
+              aria-label="Kohderaaka-aine"
+              value={targetProductId}
+              onChange={(event) => setTargetProductId(event.target.value)}
+            >
+              {Object.entries(products).map(([id, product]) => (
+                <option key={id} value={id}>
+                  Päivitä: {product.name}
+                </option>
+              ))}
+            </select>
+            <button className="primary" type="submit" disabled={priceLoading}>
+              {priceLoading ? "Haetaan..." : "Hae hinnat"}
+            </button>
+          </form>
+
+          {priceError && (
+            <p className="auth-feedback auth-error" role="alert">
+              Virhe haussa: {priceError}
+            </p>
+          )}
+          {priceNotice && (
+            <p className="auth-feedback" role="status">
+              {priceNotice}
+            </p>
+          )}
+
+          {priceResults.length > 0 ? (
+            <ul className="open-prices-list">
+              {priceResults.map((row) => (
+                <li key={row.id} className="open-prices-item">
+                  <div>
+                    <strong>{row.product_name}</strong>
+                    <span className="muted">
+                      {euro(Number(row.price))}
+                      {row.price_per ? ` / ${row.price_per}` : ""}
+                      {row.date ? ` · ${row.date}` : ""}
+                    </span>
+                  </div>
+                  <button
+                    className="secondary"
+                    type="button"
+                    onClick={() => applyOpenPrice(row)}
+                  >
+                    Käytä hintaa
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            priceSearched &&
+            !priceLoading &&
+            !priceError && (
+              <p className="empty">
+                Hakusanalla &quot;{priceQuery}&quot; ei löytynyt tuotteita.
+              </p>
+            )
+          )}
+        </div>
       </section>
 
       <p className="disclaimer">
