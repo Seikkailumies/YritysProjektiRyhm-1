@@ -1,7 +1,7 @@
 :root {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  color: #23332d;
+  color: #1e2c27;
   background: #f5f7f3;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -51,7 +51,7 @@ button {
 
 .eyebrow {
   margin: 0 0 9px;
-  color: #55816b;
+  color: #56836d;
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -488,4 +488,129 @@ tbody tr:last-child td {
   color: #2d6a4f;
   text-align: center;
   font-size: 13px;
+  }
+.account-bar {
+  margin-bottom: 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  border-radius: 12px;
+  background: rgba(128, 128, 128, 0.06);
+}
+
+.account-signed-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.account-signed-in > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sync-pill {
+  font-size: 0.85rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.sync-error {
+  border-color: #d94848;
+  color: #d94848;
+}
+
+.auth-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.auth-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.auth-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.auth-controls input,
+.open-prices-form input,
+.open-prices-form select {
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  font: inherit;
+}
+
+.auth-feedback {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+}
+
+.auth-error {
+  color: #d94848;
+}
+
+.price-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.open-prices-box {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.open-prices-box h3 {
+  margin: 0 0 0.25rem;
+}
+
+.open-prices-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.open-prices-form input {
+  flex: 1 1 220px;
+}
+
+.open-prices-list {
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.open-prices-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(128, 128, 128, 0.24);
+  border-radius: 10px;
+}
+
+.open-prices-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
 }
