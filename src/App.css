@@ -478,3 +478,14 @@ tbody tr:last-child td {
     flex: 1 1 auto;
   }
 }
+
+  .daily-calories {
+  margin-top: 12px;
+  padding: 10px 6px;
+  border-top: 1px solid #dce5df;
+  background-color: #edf5ef;
+  border-radius: 6px;
+  color: #2d6a4f;
+  text-align: center;
+  font-size: 13px;
+}

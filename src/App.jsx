@@ -41,6 +41,14 @@ const products = {
 };
 
 const meals = [
+  { id: "vegan-oatmeal", name: "Vegaaninen banaanipuuro", kcal: 290, ingredients: { oats: 50, banana: 100, salt: 1 } },
+  { id: "vegan-mango-smoothie", name: "Vegaaninen mangosmoothie", kcal: 220, ingredients: { mango: 100, banana: 100, pineappleJuice: 150 } },
+  { id: "vegan-berry-smoothie", name: "Vegaaninen marjasmoothie", kcal: 310, ingredients: { berries: 100, banana: 100, sunflower: 20, pineappleJuice: 100 } },
+  { id: "vegan-pea-soup", name: "Vegaaninen hernekeitto", kcal: 310, ingredients: { peas: 80, carrot: 50, onion: 30, salt: 1 } },
+  { id: "vegan-vegetable-rice", name: "Kasvisriisi", kcal: 390, ingredients: { rice: 80, carrot: 50, onion: 30, oil: 10 } },
+  { id: "vegan-harkis-pasta", name: "Vegaaninen Härkis-pasta", kcal: 480, ingredients: { macaroni: 80, harkis: 100, onion: 30, oil: 10 } },
+  { id: "vegan-cabbage", name: "Vegaaninen kaalipata", kcal: 350, ingredients: { cabbage: 150, carrot: 50, harkis: 100, onion: 30, oil: 10 } },
+  { id: "vegan-potato-soup", name: "Kasvis-perunakeitto", kcal: 320, ingredients: { potato: 200, soupVeg: 150, peas: 40, salt: 1 } },
   { id: "oatmeal", name: "Kaurapuuro", kcal: 228, ingredients: { oats: 40, milk: 150, salt: 1 } },
   { id: "barley", name: "Ohrapuuro", kcal: 105, ingredients: { barley: 40, salt: 1 } },
   { id: "rice-porridge", name: "Uuniriisipuuro", kcal: 282, ingredients: { rice: 35, milk: 250, salt: 1, butter: 4 } },
@@ -64,6 +72,9 @@ const meals = [
 ];
 
 const breakfastIds = new Set([
+  "vegan-oatmeal",
+  "vegan-mango-smoothie",
+  "vegan-berry-smoothie",
   "oatmeal",
   "barley",
   "rice-porridge",
@@ -144,10 +155,44 @@ function shuffle(items) {
   return result;
 }
 
-function mealsForType(type) {
-  return type === "breakfast"
-    ? meals.filter((meal) => breakfastIds.has(meal.id))
-    : meals.filter((meal) => !breakfastIds.has(meal.id));
+function mealsForType(type, diet = "all") {
+  const excludedIngredients = {
+    all: [],
+    vegetarian: [
+      "beef", "mince", "salmon", "sausage",
+      "lightSausage", "cannedPeaSoup"
+    ],
+    vegan: [
+      "beef", "mince", "salmon", "sausage",
+      "lightSausage", "cannedPeaSoup",
+      "milk", "butter", "egg", "cheese",
+      "yogurt", "honey"
+    ],
+    lactoseFree: [
+      "milk", "butter", "cheese", "yogurt",
+      "sausage", "lightSausage", "cannedPeaSoup",
+      "harkis"
+    ],
+    glutenFree: [
+      "flour", "barley", "macaroni",
+      "soySauce", "oats", "oatBran",
+      "sausage", "lightSausage", "harkis",
+      "cannedPeaSoup"
+    ]
+  };
+
+  return meals.filter((meal) => {
+    const correctType = type === "breakfast"
+      ? breakfastIds.has(meal.id)
+      : !breakfastIds.has(meal.id);
+
+    const correctDiet = !Object.keys(meal.ingredients)
+      .some((ingredient) =>
+        excludedIngredients[diet].includes(ingredient)
+      );
+
+    return correctType && correctDiet;
+  });
 }
 
 function flattenMealIds(plan) {
@@ -194,6 +239,22 @@ function basketFor(plan, prices) {
 export default function App() {
   const [saved] = useState(readSaved);
   const [budget, setBudget] = useState(saved.budget);
+  const [diet, setDiet] = useState("all");
+  const [tasks, setTasks] = useState(() => {
+  try {
+    return JSON.parse(localStorage.getItem("dailyTasks")) || [];
+  } catch {
+    return [];
+  }
+});
+
+const [taskName, setTaskName] = useState("");
+const [taskDate, setTaskDate] = useState("");
+const [taskTime, setTaskTime] = useState("");
+
+useEffect(() => {
+  localStorage.setItem("dailyTasks", JSON.stringify(tasks));
+}, [tasks]);
   const [prices, setPrices] = useState(saved.prices);
   const [plan, setPlan] = useState(saved.plan);
   const [weekStart, setWeekStart] = useState(() => mondayOf(new Date()));
@@ -252,7 +313,81 @@ export default function App() {
     setSuggestionMessage("");
   }
 
+        function addTask() {
+    if (!taskName.trim() || !taskDate) {
+      alert("Anna tehtävän nimi ja päivämäärä.");
+      return;
+    }
+
+    setTasks((current) => [
+      ...current,
+      {
+        id: crypto.randomUUID(),
+        name: taskName.trim(),
+        date: taskDate,
+        time: taskTime,
+        done: false
+      }
+    ]);
+
+    setTaskName("");
+    setTaskDate("");
+    setTaskTime("");
+  }
+
+  function deleteTask(id) {
+    setTasks((current) =>
+      current.filter((task) => task.id !== id)
+    );
+  }
+
+  function toggleTask(id) {
+    setTasks((current) =>
+      current.map((task) =>
+        task.id === id
+          ? { ...task, done: !task.done }
+          : task
+      )
+    );
+  }
+
+  async function copyShoppingList() {
+    const items = basket.items.map(
+      (item) => `${item.name} - ${item.packs} kpl`
+    );
+
+    const text = [
+      "Viikon ostoslista",
+      "",
+      ...items,
+      "",
+      `Yhteensä: ${euro(basket.total)}`
+    ].join("\n");
+
+    try {
+      await navigator.clipboard.writeText(text);
+      alert("Ostoslista kopioitu!");
+    } catch {
+      alert("Ostoslistan kopiointi epäonnistui.");
+    }
+  }
+
+  function clearWeek() {
+    if (!window.confirm("Haluatko varmasti tyhjentää viikon ateriat?")) {
+      return;
+    }
+
+    setPlan((current) => {
+      const updatedPlan = { ...current };
+      days.forEach((day) => delete updatedPlan[day.key]);
+      return updatedPlan;
+    });
+
+    setSuggestionMessage("Viikon ateriat tyhjennetty.");
+  }
+
   function suggestWeek() {
+    
     const slots = days.flatMap((day) =>
       mealTypes.map((type) => ({ dateKey: day.key, type: type.id })),
     );
@@ -272,7 +407,7 @@ export default function App() {
       for (const slot of shuffle(slots)) {
         const usedThatDay = Object.values(candidatePlan[slot.dateKey]).filter(Boolean);
         const possibleMeals = shuffle(
-          mealsForType(slot.type).filter((meal) => !usedThatDay.includes(meal.id)),
+          mealsForType(slot.type, diet).filter((meal) => !usedThatDay.includes(meal.id)),
         );
 
         const affordableMeals = possibleMeals.filter((meal) => {
@@ -350,8 +485,22 @@ export default function App() {
               value={budget}
               onChange={(event) => setBudget(Number(event.target.value))}
             />
-            <strong>€</strong>
+      <strong>€</strong>
           </div>
+
+          <label htmlFor="diet">Ruokavalio</label>
+          <select
+            id="diet"
+            value={diet}
+            onChange={(event) => setDiet(event.target.value)}
+          >
+            <option value="all">Normaali ruokavalio</option>
+            <option value="vegetarian">Kasvisruokavalio</option>
+            <option value="vegan">Vegaaninen</option>
+            <option value="lactoseFree">Laktoositon</option>
+            <option value="glutenFree">Gluteeniton</option>
+          </select>
+
         </div>
       </header>
 
@@ -401,6 +550,9 @@ export default function App() {
           <button className="primary" onClick={suggestWeek}>
             Arvo viikon ateriat
           </button>
+                    <button className="secondary" onClick={clearWeek}>
+            Tyhjennä viikko
+          </button>
         </div>
       </section>
 
@@ -413,6 +565,12 @@ export default function App() {
       <section className="calendar">
         {days.map((day) => {
           const dayPlan = plan[day.key] ?? {};
+          const dailyCalories = mealTypes.reduce((total, type) => {
+  const meal = meals.find(
+    (meal) => meal.id === dayPlan[type.id]
+  );
+  return total + (meal?.kcal ?? 0);
+}, 0);
 
           return (
             <article className="day" key={day.key}>
@@ -463,7 +621,7 @@ export default function App() {
                         }
                       >
                         <option value="">Valitse ruoka</option>
-                        {mealsForType(type.id).map((meal) => (
+                        {mealsForType(type.id, diet).map((meal) => (
                           <option key={meal.id} value={meal.id}>
                             {meal.name} · {meal.kcal} kcal
                           </option>
@@ -473,15 +631,89 @@ export default function App() {
                   );
                 })}
               </div>
+                <div className="daily-calories">
+    <strong>Yhteensä: {dailyCalories} kcal</strong>
+  </div>
             </article>
           );
         })}
+      </section>
+
+            <section className="shopping">
+        <h2>Arjenhallinta – tehtävät ja menot</h2>
+
+        <div className="actions">
+          <input
+            type="text"
+            placeholder="Tehtävän nimi"
+            aria-label="Tehtävän nimi"
+            value={taskName}
+            onChange={(e) => setTaskName(e.target.value)}
+          />
+
+          <input
+            type="date"
+            aria-label="Päivämäärä"
+            value={taskDate}
+            onChange={(e) => setTaskDate(e.target.value)}
+          />
+
+          <input
+            type="time"
+            aria-label="Kellonaika"
+            value={taskTime}
+            onChange={(e) => setTaskTime(e.target.value)}
+          />
+
+          <button className="primary" onClick={addTask}>
+            Lisää tehtävä
+          </button>
+        </div>
+
+        {tasks.length === 0 && (
+          <p>Ei vielä lisättyjä tehtäviä.</p>
+        )}
+
+        {[...tasks]
+          .sort((a, b) =>
+            (a.date + a.time).localeCompare(b.date + b.time)
+          )
+          .map((task) => (
+            <div key={task.id} className="actions">
+              <input
+                type="checkbox"
+                aria-label={`Merkitse ${task.name} suoritetuksi`}
+                checked={task.done}
+                onChange={() => toggleTask(task.id)}
+              />
+
+              <span style={{
+                textDecoration: task.done ? "line-through" : "none"
+              }}>
+                {task.name} – {task.date} {task.time}
+              </span>
+
+              <button
+                className="secondary"
+                onClick={() => deleteTask(task.id)}
+              >
+                Poista
+              </button>
+            </div>
+          ))}
       </section>
 
       <section className="shopping">
         <div className="shopping-heading">
           <div>
             <h2>Ostoslista</h2>
+                          <button
+                className="secondary"
+                onClick={copyShoppingList}
+                disabled={basket.items.length === 0}
+              >
+                Kopioi ostoslista
+              </button>
             <p className="muted">
               Määrät lasketaan viikon aterioista ja pakkaukset pyöristetään
               kokonaisiin pakkauksiin.
