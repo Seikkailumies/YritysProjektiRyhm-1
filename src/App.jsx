@@ -1268,22 +1268,29 @@ useEffect(() => {
 </section>
       <section className="shopping">
         <div className="shopping-heading">
-          <div>
-            <h2>Ostoslista</h2>
-                          <button
-                className="secondary"
-                onClick={copyShoppingList}
-                disabled={basket.items.length === 0}
-              >
-                Kopioi ostoslista
-              </button>
-            <p className="muted">
-              Määrät lasketaan viikon aterioista ja pakkaukset pyöristetään
-              kokonaisiin pakkauksiin.
-            </p>
-          </div>
-          <strong className="basket-total">{euro(basket.total)}</strong>
-        </div>
+  <div>
+    <h2>Ostoslista</h2>
+    <p className="muted">
+      Määrät lasketaan viikon aterioista ja pakkaukset pyöristetään
+      kokonaisiin pakkauksiin.
+    </p>
+  </div>
+
+  <div className="shopping-summary">
+    <strong className="basket-total">
+      {euro(basket.total)}
+    </strong>
+
+    <button
+      type="button"
+      className="secondary"
+      onClick={copyShoppingList}
+      disabled={basket.items.length === 0}
+    >
+      Kopioi ostoslista
+    </button>
+  </div>
+</div>
 
         {basket.items.length === 0 ? (
           <p className="empty">Valitse tai arvo aterioita, niin ostoslista muodostuu.</p>

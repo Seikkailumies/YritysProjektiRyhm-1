@@ -1,8 +1,22 @@
 :root {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-  color: #1e2c27;
-  background: #f5f7f3;
+  /* Metsänvihreä & hunaja */
+  --color-primary: #285C42;
+  --color-secondary: #83A86B;
+  --color-accent: #F0B84D;
+  --color-background: #FAF8F2;
+  --color-text: #26352D;
+
+  /* Täydentävät käyttöliittymän värit */
+  --color-surface: #FFFFFF;
+  --color-border: #E0E5DF;
+  --color-muted: #68756D;
+  --color-soft: #F0F4EB;
+  --color-hover: #204A35;
+
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--color-text);
+  background: var(--color-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   font-smooth: always;
@@ -17,7 +31,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background: #f5f7f3;
+  background: var(--color-background);
 }
 
 button,
@@ -51,7 +65,7 @@ button {
 
 .eyebrow {
   margin: 0 0 9px;
-  color: #56836d;
+  color: var(--color-primary);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -65,7 +79,7 @@ p {
 
 h1 {
   margin-bottom: 8px;
-  color: #1d352b;
+  color: var(--color-primary);
   font-size: clamp(2rem, 5vw, 3.1rem);
   letter-spacing: -0.045em;
   line-height: 1.08;
@@ -73,14 +87,14 @@ h1 {
 
 h2 {
   margin-bottom: 6px;
-  color: #1d352b;
+  color: var(--color-primary);
   font-size: 1.45rem;
   letter-spacing: -0.025em;
 }
 
 .muted {
   margin-bottom: 0;
-  color: #718078;
+  color: var(--color-muted);
   line-height: 1.5;
 }
 
@@ -96,7 +110,7 @@ h2 {
 .budget-box label {
   display: block;
   margin-bottom: 8px;
-  color: #718078;
+  color: var(--color-muted);
   font-size: 0.86rem;
   font-weight: 650;
 }
@@ -105,7 +119,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #1d352b;
+  color: var(--color-primary);
   font-size: 1.3rem;
   font-weight: 750;
 }
@@ -118,7 +132,22 @@ h2 {
   font-size: inherit;
   font-weight: inherit;
 }
+.budget-box select {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
 
+.budget-box select:focus {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
 .summary {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -133,19 +162,24 @@ h2 {
   justify-content: space-between;
   gap: 12px;
   padding: 18px 20px;
-  border: 1px solid #e1e9e2;
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-secondary);
   border-radius: 16px;
-  background: #fff;
+  background: var(--color-surface);
   box-shadow: 0 5px 20px rgb(34 61 46 / 4%);
 }
 
+.summary-card:nth-child(2) {
+  border-top-color: var(--color-accent);
+}
+
 .summary-card span {
-  color: #718078;
+  color: var(--color-muted);
   font-size: 0.86rem;
 }
 
 .summary-card strong {
-  color: #1d352b;
+  color: var(--color-primary);
   font-size: 1.35rem;
 }
 
@@ -182,31 +216,31 @@ h2 {
 }
 
 .primary {
-  background: #2e6a4b;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-surface);
 }
 
 .primary:hover {
-  background: #24583d;
+  background: var(--color-hover);
 }
 
 .secondary {
-  border-color: #dce5dd;
-  background: #fff;
-  color: #385346;
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-primary);
 }
 
 .secondary:hover {
-  background: #f0f5f0;
+  background: var(--color-soft);
 }
 
 .suggestion-message {
   margin: 0 0 16px;
   padding: 12px 15px;
-  border: 1px solid #cfe2d1;
+  border: 1px solid var(--color-secondary);
   border-radius: 11px;
-  background: #edf7ee;
-  color: #315d3b;
+  background: var(--color-soft);
+  color: var(--color-primary);
   font-size: 0.92rem;
   line-height: 1.5;
 }
@@ -479,22 +513,22 @@ tbody tr:last-child td {
   }
 }
 
-  .daily-calories {
+ .daily-calories {
   margin-top: 12px;
   padding: 10px 6px;
-  border-top: 1px solid #dce5df;
-  background-color: #edf5ef;
+  border-top: 1px solid var(--color-secondary);
+  background-color: var(--color-soft);
   border-radius: 6px;
-  color: #2d6a4f;
+  color: var(--color-primary);
   text-align: center;
   font-size: 13px;
-  }
+}
 .account-bar {
   margin-bottom: 1.5rem;
   padding: 0.9rem 1.1rem;
-  border: 1px solid rgba(128, 128, 128, 0.28);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  background: rgba(128, 128, 128, 0.06);
+  background: var(--color-soft);
 }
 
 .account-signed-in {
@@ -618,8 +652,8 @@ tbody tr:last-child td {
 /* Saliohjelmat */
 
 .workout-section {
-  background: #ffffff;
-  border: 1px solid #e0e5df;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
   margin: 20px 0;
   overflow: hidden;
@@ -633,7 +667,7 @@ tbody tr:last-child td {
   padding: 20px;
   background: transparent;
   border: none;
-  color: inherit;
+  color: var(--color-primary);
   font-family: inherit;
   font-size: 22px;
   font-weight: 700;
@@ -642,7 +676,7 @@ tbody tr:last-child td {
 }
 
 .workout-toggle:hover {
-  background: #f3f6f1;
+  background: var(--color-soft);
 }
 
 .workout-content {
@@ -659,10 +693,10 @@ tbody tr:last-child td {
   width: 100%;
   max-width: 450px;
   padding: 12px;
-  border: 1px solid #dce3dc;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #ffffff;
-  color: inherit;
+  background: var(--color-surface);
+  color: var(--color-text);
   font-family: inherit;
   font-size: 15px;
 }
@@ -675,8 +709,8 @@ tbody tr:last-child td {
 }
 
 .workout-day {
-  background: #f3f6f1;
-  border: 1px solid #e0e5df;
+  background: var(--color-soft);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 16px;
 }
@@ -684,7 +718,7 @@ tbody tr:last-child td {
 .workout-day h3 {
   font-size: 16px;
   margin: 0 0 12px;
-  color: #2d694f;
+  color: var(--color-primary);
 }
 
 .workout-day ul {
@@ -699,8 +733,8 @@ tbody tr:last-child td {
 /* Arjenhallinta */
 
 .task-section {
-  background: #ffffff;
-  border: 1px solid #e0e5df;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
   padding: 22px;
   margin: 20px 0;
@@ -736,16 +770,16 @@ tbody tr:last-child td {
   min-width: 0;
   min-height: 44px;
   padding: 12px;
-  border: 1px solid #dce3dc;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #ffffff;
-  color: inherit;
+  background: var(--color-surface);
+  color: var(--color-text);
   font-family: inherit;
   font-size: 15px;
 }
 
 .task-field input:focus {
-  outline: 2px solid #2d694f;
+  outline: 2px solid var(--color-primary);
   outline-offset: 1px;
 }
 
@@ -758,7 +792,7 @@ tbody tr:last-child td {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  border-top: 1px solid #e0e5df;
+  border-top: 1px solid var(--color-border);
   padding-top: 20px;
   margin-bottom: 16px;
 }
@@ -779,8 +813,8 @@ tbody tr:last-child td {
   align-items: center;
   gap: 16px;
   padding: 16px;
-  background: #f3f6f1;
-  border: 1px solid #e0e5df;
+  background: var(--color-soft);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
 }
 
@@ -788,7 +822,7 @@ tbody tr:last-child td {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  accent-color: #2d694f;
+  accent-color: var(--color-primary);
   cursor: pointer;
 }
 
@@ -807,18 +841,18 @@ tbody tr:last-child td {
 
 .task-datetime {
   font-size: 14px;
-  color: #68756d;
+  color: var(--color-muted);
 }
 
 .task-status {
   font-size: 13px;
   font-weight: 600;
-  color: #2d694f;
+  color: var(--color-primary);
 }
 
 .task-done .task-name {
   text-decoration: line-through;
-  color: #68756d;
+  color: var(--color-muted);
 }
 
 .task-delete {
@@ -828,8 +862,8 @@ tbody tr:last-child td {
 .task-empty {
   padding: 24px;
   text-align: center;
-  color: #68756d;
-  background: #f3f6f1;
+  color: var(--color-muted);
+  background: var(--color-soft);
   border-radius: 12px;
 }
 
@@ -856,5 +890,25 @@ tbody tr:last-child td {
   .task-item {
     gap: 10px;
     padding: 12px;
+  }
+}
+
+.shopping-summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .shopping-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .shopping-summary {
+    width: 100%;
+    justify-content: space-between;
   }
 }
