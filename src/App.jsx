@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "./lib/supabase";
 import "./App.css";
+import logo from "./assets/LOGO_VIIKKORAHA_tekstivarjolla.png";
+
 
 const products = {
   oats: { name: "Kaurahiutaleet", pack: 1000, price: 1.49 },
@@ -1165,11 +1167,17 @@ export default function App() {
 
       <header className="top">
         <div>
-          <p className="eyebrow">ARKI · VIIKKOSUUNNITTELU</p>
-          <h1>Ruokaa budjetilla</h1>
-          <p className="muted">
-            Arvo viikon ateriat ja seuraa ostoskorin arvioitua hintaa.
-          </p>
+          
+          <h1 className="brand-heading">
+  <img
+    src={logo}
+    alt="Viikkoraha"
+    className="brand-logo"
+  />
+</h1>
+          <p className="brand-slogan">
+  Suunnittele viikkosi, hallitse arkeasi.
+</p>
         </div>
       </header>
 

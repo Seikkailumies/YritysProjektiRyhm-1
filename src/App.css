@@ -287,7 +287,7 @@ h2 {
   display: grid;
   grid-template-rows: repeat(3, 1fr);
   flex: 1;
-  gap: 14px;
+  gap: 10px;
   margin-bottom: 12px;
 }
 
@@ -299,6 +299,10 @@ h2 {
 
 .meal-slot select {
   margin-top: auto;
+  padding: 6px 10px;
+  min-height: 32px;
+  font-size: 0.75rem;
+  border-radius: 6px;
 }
 
 .slot-label {
@@ -307,8 +311,8 @@ h2 {
   gap: 6px;
   margin-bottom: 6px;
   color: var(--color-primary);
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .selected-meal {
@@ -329,8 +333,8 @@ h2 {
 .selected-meal strong {
   color: var(--color-primary);
   font-size: 0.85rem;
-  line-height: 1.35;
-  min-height: 2.7em;
+  line-height: 1.2;
+  min-height: 2.4em;
 }
 .selected-meal span {
   color: #839087;
@@ -1005,4 +1009,28 @@ tbody tr:last-child td {
   .planning-settings {
     grid-template-columns: 1fr;
   }
+}
+
+.brand-heading {
+  margin: 0;
+  line-height: 1;
+}
+
+.brand-logo {
+  display: block;
+  width: 500px;
+  max-width: 100%;
+  height: auto;
+  margin-left: -55px;
+  margin-top: -25px;
+  margin-bottom: -32px;
+}
+
+.brand-slogan {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  letter-spacing: 0.3px;
+  margin-top: 8px;
+  margin-bottom: 0;
 }

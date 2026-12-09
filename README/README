@@ -1,2 +1,44 @@
 Tässä verkkosovelluksessa pyrimme saamaan toimivan viikkoplännerin ruuille ja ruuan budjetoinnille. Kirjoittaessa on valmiina äärimmäisen raakile demo
 10.11.2026
+
+# Viikkoraha
+
+Viikkoraha on Oulun ammattikorkeakoulun yritysprojektissa
+kehitettävä verkkosovellus, jonka tarkoituksena on helpottaa
+arjenhallintaa, ateriasuunnittelua ja ruokakulujen budjetointia.
+
+## Toiminnallisuudet
+
+- Viikoittainen ateriasuunnittelu
+- Ruokabudjetin määrittäminen ja seuranta
+- Automaattinen aterioiden arvonta
+- Erikoisruokavalioiden huomioiminen
+- Päivittäisten ja viikoittaisten kalorien laskenta
+- Automaattinen ostoslista
+- Arjenhallinnan tehtävälista
+- Neljä valmista kuntosaliohjelmaa
+- Käyttäjätilit ja viikkosuunnitelman synkronointi
+- Responsiivinen käyttöliittymä
+
+## Käytetyt teknologiat
+
+- React
+- JavaScript
+- HTML
+- CSS
+- Vite
+- Supabase
+- Git ja GitHub
+
+## Tekoälyn hyödyntäminen
+
+Projektin ohjelmistokehityksessä on hyödynnetty
+OpenAI ChatGPT -tekoälyä ohjelmakoodin suunnittelussa,
+tuottamisessa, virheenkorjauksessa, käyttöliittymän
+kehittämisessä sekä tietoturvan parantamisessa.
+
+Tekoälyä on käytetty kehitystyön tukena.
+Projektiryhmä vastaa ohjelmakoodin tarkastamisesta,
+testaamisesta ja lopullisesta toteutuksesta.
+
+9.12.2026/Jari Filppu
