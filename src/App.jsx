@@ -169,34 +169,240 @@ const workoutPrograms = [
   },
 ];
 const meals = [
-  { id: "vegan-oatmeal", name: "Vegaaninen banaanipuuro", kcal: 290, ingredients: { oats: 50, banana: 100, salt: 1 } },
-  { id: "vegan-mango-smoothie", name: "Vegaaninen mangosmoothie", kcal: 220, ingredients: { mango: 100, banana: 100, pineappleJuice: 150 } },
-  { id: "vegan-berry-smoothie", name: "Vegaaninen marjasmoothie", kcal: 310, ingredients: { berries: 100, banana: 100, sunflower: 20, pineappleJuice: 100 } },
-  { id: "vegan-pea-soup", name: "Vegaaninen hernekeitto", kcal: 310, ingredients: { peas: 80, carrot: 50, onion: 30, salt: 1 } },
-  { id: "vegan-vegetable-rice", name: "Kasvisriisi", kcal: 390, ingredients: { rice: 80, carrot: 50, onion: 30, oil: 10 } },
-  { id: "vegan-harkis-pasta", name: "Vegaaninen Härkis-pasta", kcal: 480, ingredients: { macaroni: 80, harkis: 100, onion: 30, oil: 10 } },
-  { id: "vegan-cabbage", name: "Vegaaninen kaalipata", kcal: 350, ingredients: { cabbage: 150, carrot: 50, harkis: 100, onion: 30, oil: 10 } },
-  { id: "vegan-potato-soup", name: "Kasvis-perunakeitto", kcal: 320, ingredients: { potato: 200, soupVeg: 150, peas: 40, salt: 1 } },
-  { id: "oatmeal", name: "Kaurapuuro", kcal: 228, ingredients: { oats: 40, milk: 150, salt: 1 } },
-  { id: "barley", name: "Ohrapuuro", kcal: 105, ingredients: { barley: 40, salt: 1 } },
-  { id: "rice-porridge", name: "Uuniriisipuuro", kcal: 282, ingredients: { rice: 35, milk: 250, salt: 1, butter: 4 } },
-  { id: "potato-velli", name: "Perunavelli", kcal: 219, ingredients: { potatoFlour: 35, milk: 220, butter: 5, salt: 1 } },
-  { id: "karelian-pie", name: "Karjalanpiirakka", kcal: 522, ingredients: { rice: 20, milk: 70, flour: 15, butter: 5 } },
-  { id: "mango-smoothie", name: "Mangosmoothie", kcal: 225, ingredients: { mango: 80, banana: 50, yogurt: 100, pineappleJuice: 50, honey: 5 } },
-  { id: "berry-smoothie", name: "Marjasmoothie", kcal: 315, ingredients: { yogurt: 150, berries: 60, sunflower: 10, oatBran: 10, sugar: 5 } },
-  { id: "harkis-macaroni", name: "Härkis-makaronilaatikko", kcal: 378, ingredients: { macaroni: 55, harkis: 70, milk: 100, egg: 30, onion: 15, cheese: 15 } },
-  { id: "salmon-macaroni", name: "Lohi-makaronilaatikko", kcal: 384, ingredients: { macaroni: 55, salmon: 60, milk: 100, egg: 30, onion: 15, cheese: 15 } },
-  { id: "beef-soup", name: "Lihakeitto", kcal: 135, ingredients: { beef: 50, potato: 100, soupVeg: 100, onion: 15, salt: 1 } },
-  { id: "sausage-soup", name: "Nakkikeitto", kcal: 189, ingredients: { sausage: 45, potato: 120, soupVeg: 100, onion: 15, salt: 1 } },
-  { id: "light-sausage-soup", name: "Kevytnakkikeitto", kcal: 147, ingredients: { lightSausage: 45, potato: 120, soupVeg: 100, onion: 15, salt: 1 } },
-  { id: "salmon-soup", name: "Lohikeitto", kcal: 270, ingredients: { salmon: 50, potato: 120, milk: 80, onion: 15, flour: 5, butter: 5, salt: 1 } },
-  { id: "pea-soup-beef", name: "Hernekeitto naudanlihalla", kcal: 246, ingredients: { peas: 60, beef: 30, onion: 15, salt: 1 } },
-  { id: "canned-pea-soup", name: "Hernekeitto säilykkeestä", kcal: 243, ingredients: { cannedPeaSoup: 300 } },
-  { id: "spinach-soup", name: "Pinaattikeitto", kcal: 174, ingredients: { spinach: 80, milk: 150, flour: 10, butter: 5, salt: 1 } },
-  { id: "omelet", name: "Talonpoikaismunakas", kcal: 474, ingredients: { egg: 100, potato: 100, sausage: 50, onion: 25, oil: 5, salt: 1 } },
-  { id: "tamago", name: "Japanilainen munakas", kcal: 579, ingredients: { egg: 150, sugar: 5, soySauce: 10, oil: 5 } },
-  { id: "beef-cabbage", name: "Kaalilaatikko naudanlihalla", kcal: 264, ingredients: { cabbage: 120, carrot: 30, mince: 70, onion: 25, oil: 5, salt: 1 } },
-  { id: "mixed-cabbage", name: "Kaalilaatikko sika-naudalla", kcal: 321, ingredients: { cabbage: 120, carrot: 30, mince: 70, onion: 25, oil: 5, salt: 1 } },
+  {
+    id: "vegan-oatmeal",
+    name: "Vegaaninen banaanipuuro",
+    kcal: 290,
+    ingredients: { oats: 50, banana: 100, salt: 1 },
+  },
+  {
+    id: "vegan-mango-smoothie",
+    name: "Vegaaninen mangosmoothie",
+    kcal: 220,
+    ingredients: { mango: 100, banana: 100, pineappleJuice: 150 },
+  },
+  {
+    id: "vegan-berry-smoothie",
+    name: "Vegaaninen marjasmoothie",
+    kcal: 310,
+    ingredients: {
+      berries: 100,
+      banana: 100,
+      sunflower: 20,
+      pineappleJuice: 100,
+    },
+  },
+  {
+    id: "vegan-pea-soup",
+    name: "Vegaaninen hernekeitto",
+    kcal: 310,
+    ingredients: { peas: 80, carrot: 50, onion: 30, salt: 1 },
+  },
+  {
+    id: "vegan-vegetable-rice",
+    name: "Kasvisriisi",
+    kcal: 390,
+    ingredients: { rice: 80, carrot: 50, onion: 30, oil: 10 },
+  },
+  {
+    id: "vegan-harkis-pasta",
+    name: "Vegaaninen Härkis-pasta",
+    kcal: 480,
+    ingredients: { macaroni: 80, harkis: 100, onion: 30, oil: 10 },
+  },
+  {
+    id: "vegan-cabbage",
+    name: "Vegaaninen kaalipata",
+    kcal: 350,
+    ingredients: { cabbage: 150, carrot: 50, harkis: 100, onion: 30, oil: 10 },
+  },
+  {
+    id: "vegan-potato-soup",
+    name: "Kasvis-perunakeitto",
+    kcal: 320,
+    ingredients: { potato: 200, soupVeg: 150, peas: 40, salt: 1 },
+  },
+  {
+    id: "oatmeal",
+    name: "Kaurapuuro",
+    kcal: 228,
+    ingredients: { oats: 40, milk: 150, salt: 1 },
+  },
+  {
+    id: "barley",
+    name: "Ohrapuuro",
+    kcal: 105,
+    ingredients: { barley: 40, salt: 1 },
+  },
+  {
+    id: "rice-porridge",
+    name: "Uuniriisipuuro",
+    kcal: 282,
+    ingredients: { rice: 35, milk: 250, salt: 1, butter: 4 },
+  },
+  {
+    id: "potato-velli",
+    name: "Perunavelli",
+    kcal: 219,
+    ingredients: { potatoFlour: 35, milk: 220, butter: 5, salt: 1 },
+  },
+  {
+    id: "karelian-pie",
+    name: "Karjalanpiirakka",
+    kcal: 522,
+    ingredients: { rice: 20, milk: 70, flour: 15, butter: 5 },
+  },
+  {
+    id: "mango-smoothie",
+    name: "Mangosmoothie",
+    kcal: 225,
+    ingredients: {
+      mango: 80,
+      banana: 50,
+      yogurt: 100,
+      pineappleJuice: 50,
+      honey: 5,
+    },
+  },
+  {
+    id: "berry-smoothie",
+    name: "Marjasmoothie",
+    kcal: 315,
+    ingredients: {
+      yogurt: 150,
+      berries: 60,
+      sunflower: 10,
+      oatBran: 10,
+      sugar: 5,
+    },
+  },
+  {
+    id: "harkis-macaroni",
+    name: "Härkis-makaronilaatikko",
+    kcal: 378,
+    ingredients: {
+      macaroni: 55,
+      harkis: 70,
+      milk: 100,
+      egg: 30,
+      onion: 15,
+      cheese: 15,
+    },
+  },
+  {
+    id: "salmon-macaroni",
+    name: "Lohi-makaronilaatikko",
+    kcal: 384,
+    ingredients: {
+      macaroni: 55,
+      salmon: 60,
+      milk: 100,
+      egg: 30,
+      onion: 15,
+      cheese: 15,
+    },
+  },
+  {
+    id: "beef-soup",
+    name: "Lihakeitto",
+    kcal: 135,
+    ingredients: { beef: 50, potato: 100, soupVeg: 100, onion: 15, salt: 1 },
+  },
+  {
+    id: "sausage-soup",
+    name: "Nakkikeitto",
+    kcal: 189,
+    ingredients: { sausage: 45, potato: 120, soupVeg: 100, onion: 15, salt: 1 },
+  },
+  {
+    id: "light-sausage-soup",
+    name: "Kevytnakkikeitto",
+    kcal: 147,
+    ingredients: {
+      lightSausage: 45,
+      potato: 120,
+      soupVeg: 100,
+      onion: 15,
+      salt: 1,
+    },
+  },
+  {
+    id: "salmon-soup",
+    name: "Lohikeitto",
+    kcal: 270,
+    ingredients: {
+      salmon: 50,
+      potato: 120,
+      milk: 80,
+      onion: 15,
+      flour: 5,
+      butter: 5,
+      salt: 1,
+    },
+  },
+  {
+    id: "pea-soup-beef",
+    name: "Hernekeitto naudanlihalla",
+    kcal: 246,
+    ingredients: { peas: 60, beef: 30, onion: 15, salt: 1 },
+  },
+  {
+    id: "canned-pea-soup",
+    name: "Hernekeitto säilykkeestä",
+    kcal: 243,
+    ingredients: { cannedPeaSoup: 300 },
+  },
+  {
+    id: "spinach-soup",
+    name: "Pinaattikeitto",
+    kcal: 174,
+    ingredients: { spinach: 80, milk: 150, flour: 10, butter: 5, salt: 1 },
+  },
+  {
+    id: "omelet",
+    name: "Talonpoikaismunakas",
+    kcal: 474,
+    ingredients: {
+      egg: 100,
+      potato: 100,
+      sausage: 50,
+      onion: 25,
+      oil: 5,
+      salt: 1,
+    },
+  },
+  {
+    id: "tamago",
+    name: "Japanilainen munakas",
+    kcal: 579,
+    ingredients: { egg: 150, sugar: 5, soySauce: 10, oil: 5 },
+  },
+  {
+    id: "beef-cabbage",
+    name: "Kaalilaatikko naudanlihalla",
+    kcal: 264,
+    ingredients: {
+      cabbage: 120,
+      carrot: 30,
+      mince: 70,
+      onion: 25,
+      oil: 5,
+      salt: 1,
+    },
+  },
+  {
+    id: "mixed-cabbage",
+    name: "Kaalilaatikko sika-naudalla",
+    kcal: 321,
+    ingredients: {
+      cabbage: 120,
+      carrot: 30,
+      mince: 70,
+      onion: 25,
+      oil: 5,
+      salt: 1,
+    },
+  },
 ];
 
 const breakfastIds = new Set([
@@ -287,37 +493,60 @@ function mealsForType(type, diet = "all") {
   const excludedIngredients = {
     all: [],
     vegetarian: [
-      "beef", "mince", "salmon", "sausage",
-      "lightSausage", "cannedPeaSoup"
+      "beef",
+      "mince",
+      "salmon",
+      "sausage",
+      "lightSausage",
+      "cannedPeaSoup",
     ],
     vegan: [
-      "beef", "mince", "salmon", "sausage",
-      "lightSausage", "cannedPeaSoup",
-      "milk", "butter", "egg", "cheese",
-      "yogurt", "honey"
+      "beef",
+      "mince",
+      "salmon",
+      "sausage",
+      "lightSausage",
+      "cannedPeaSoup",
+      "milk",
+      "butter",
+      "egg",
+      "cheese",
+      "yogurt",
+      "honey",
     ],
     lactoseFree: [
-      "milk", "butter", "cheese", "yogurt",
-      "sausage", "lightSausage", "cannedPeaSoup",
-      "harkis"
+      "milk",
+      "butter",
+      "cheese",
+      "yogurt",
+      "sausage",
+      "lightSausage",
+      "cannedPeaSoup",
+      "harkis",
     ],
     glutenFree: [
-      "flour", "barley", "macaroni",
-      "soySauce", "oats", "oatBran",
-      "sausage", "lightSausage", "harkis",
-      "cannedPeaSoup"
-    ]
+      "flour",
+      "barley",
+      "macaroni",
+      "soySauce",
+      "oats",
+      "oatBran",
+      "sausage",
+      "lightSausage",
+      "harkis",
+      "cannedPeaSoup",
+    ],
   };
 
   return meals.filter((meal) => {
-    const correctType = type === "breakfast"
-      ? breakfastIds.has(meal.id)
-      : !breakfastIds.has(meal.id);
+    const correctType =
+      type === "breakfast"
+        ? breakfastIds.has(meal.id)
+        : !breakfastIds.has(meal.id);
 
-    const correctDiet = !Object.keys(meal.ingredients)
-      .some((ingredient) =>
-        excludedIngredients[diet].includes(ingredient)
-      );
+    const correctDiet = !Object.keys(meal.ingredients).some((ingredient) =>
+      excludedIngredients[diet].includes(ingredient),
+    );
 
     return correctType && correctDiet;
   });
@@ -369,28 +598,28 @@ export default function App() {
   const [budget, setBudget] = useState(saved.budget);
   const [diet, setDiet] = useState("all");
   const [tasks, setTasks] = useState(() => {
-  try {
-    return JSON.parse(localStorage.getItem("dailyTasks")) || [];
-  } catch {
-    return [];
-  }
-});
+    try {
+      return JSON.parse(localStorage.getItem("dailyTasks")) || [];
+    } catch {
+      return [];
+    }
+  });
 
-const [taskName, setTaskName] = useState("");
-const [taskDate, setTaskDate] = useState("");
-const [taskTime, setTaskTime] = useState("");
-const [workoutOpen, setWorkoutOpen] = useState(false);
+  const [taskName, setTaskName] = useState("");
+  const [taskDate, setTaskDate] = useState("");
+  const [taskTime, setTaskTime] = useState("");
+  const [workoutOpen, setWorkoutOpen] = useState(false);
 
-const [selectedWorkout, setSelectedWorkout] = useState(() => {
-  return localStorage.getItem("selectedWorkout") || "full-body";
-});
+  const [selectedWorkout, setSelectedWorkout] = useState(() => {
+    return localStorage.getItem("selectedWorkout") || "full-body";
+  });
 
-useEffect(() => {
-  localStorage.setItem("selectedWorkout", selectedWorkout);
-}, [selectedWorkout]);
-useEffect(() => {
-  localStorage.setItem("dailyTasks", JSON.stringify(tasks));
-}, [tasks]);
+  useEffect(() => {
+    localStorage.setItem("selectedWorkout", selectedWorkout);
+  }, [selectedWorkout]);
+  useEffect(() => {
+    localStorage.setItem("dailyTasks", JSON.stringify(tasks));
+  }, [tasks]);
   const [prices, setPrices] = useState(saved.prices);
   const [plan, setPlan] = useState(saved.plan);
   const [weekStart, setWeekStart] = useState(() => mondayOf(new Date()));
@@ -700,7 +929,7 @@ useEffect(() => {
     setSuggestionMessage("");
   }
 
-        function addTask() {
+  function addTask() {
     if (!taskName.trim() || !taskDate) {
       alert("Anna tehtävän nimi ja päivämäärä.");
       return;
@@ -713,8 +942,8 @@ useEffect(() => {
         name: taskName.trim(),
         date: taskDate,
         time: taskTime,
-        done: false
-      }
+        done: false,
+      },
     ]);
 
     setTaskName("");
@@ -723,24 +952,20 @@ useEffect(() => {
   }
 
   function deleteTask(id) {
-    setTasks((current) =>
-      current.filter((task) => task.id !== id)
-    );
+    setTasks((current) => current.filter((task) => task.id !== id));
   }
 
   function toggleTask(id) {
     setTasks((current) =>
       current.map((task) =>
-        task.id === id
-          ? { ...task, done: !task.done }
-          : task
-      )
+        task.id === id ? { ...task, done: !task.done } : task,
+      ),
     );
   }
 
   async function copyShoppingList() {
     const items = basket.items.map(
-      (item) => `${item.name} - ${item.packs} kpl`
+      (item) => `${item.name} - ${item.packs} kpl`,
     );
 
     const text = [
@@ -748,7 +973,7 @@ useEffect(() => {
       "",
       ...items,
       "",
-      `Yhteensä: ${euro(basket.total)}`
+      `Yhteensä: ${euro(basket.total)}`,
     ].join("\n");
 
     try {
@@ -774,7 +999,6 @@ useEffect(() => {
   }
 
   function suggestWeek() {
-    
     const slots = days.flatMap((day) =>
       mealTypes.map((type) => ({ dateKey: day.key, type: type.id })),
     );
@@ -785,16 +1009,17 @@ useEffect(() => {
 
     for (let attempt = 0; attempt < 100; attempt += 1) {
       const candidatePlan = Object.fromEntries(
-        days.map((day) => [
-          day.key,
-          { breakfast: "", lunch: "", dinner: "" },
-        ]),
+        days.map((day) => [day.key, { breakfast: "", lunch: "", dinner: "" }]),
       );
 
       for (const slot of shuffle(slots)) {
-        const usedThatDay = Object.values(candidatePlan[slot.dateKey]).filter(Boolean);
+        const usedThatDay = Object.values(candidatePlan[slot.dateKey]).filter(
+          Boolean,
+        );
         const possibleMeals = shuffle(
-          mealsForType(slot.type, diet).filter((meal) => !usedThatDay.includes(meal.id)),
+          mealsForType(slot.type, diet).filter(
+            (meal) => !usedThatDay.includes(meal.id),
+          ),
         );
 
         const affordableMeals = possibleMeals.filter((meal) => {
@@ -809,14 +1034,18 @@ useEffect(() => {
         });
 
         if (affordableMeals.length > 0) {
-          const chosen = affordableMeals[Math.floor(Math.random() * affordableMeals.length)];
+          const chosen =
+            affordableMeals[Math.floor(Math.random() * affordableMeals.length)];
           candidatePlan[slot.dateKey][slot.type] = chosen.id;
         }
       }
 
       const filledCount = flattenMealIds(candidatePlan).length;
 
-      if (filledCount > bestCount || (filledCount === bestCount && Math.random() < 0.15)) {
+      if (
+        filledCount > bestCount ||
+        (filledCount === bestCount && Math.random() < 0.15)
+      ) {
         bestPlan = candidatePlan;
         bestCount = filledCount;
       }
@@ -831,7 +1060,9 @@ useEffect(() => {
     });
 
     if (bestCount === slots.length) {
-      setSuggestionMessage("Kaikki 21 ateriaa arvottiin viikkobudjetin rajoissa.");
+      setSuggestionMessage(
+        "Kaikki 21 ateriaa arvottiin viikkobudjetin rajoissa.",
+      );
     } else {
       setSuggestionMessage(
         `Budjetti riitti ${bestCount} / 21 ateriaan. Nosta budjettia, jos haluat täyttää kaikki ateriat.`,
@@ -940,36 +1171,51 @@ useEffect(() => {
             Arvo viikon ateriat ja seuraa ostoskorin arvioitua hintaa.
           </p>
         </div>
+      </header>
 
-        <div className="budget-box">
-          <label htmlFor="budget">Viikkobudjetti</label>
-          <div className="budget-input">
-            <input
-              id="budget"
-              type="number"
-              min="0"
-              step="1"
-              value={budget}
-              onChange={(event) => setBudget(Number(event.target.value))}
-            />
-      <strong>€</strong>
+      <section className="weekly-budget">
+        <h2>Viikkosuunnittelun asetukset</h2>
+
+        <div className="planning-settings">
+          <div className="planning-field">
+            <label htmlFor="budget">Viikkobudjetti</label>
+
+            <div className="budget-input">
+              <input
+                id="budget"
+                type="number"
+                min="0"
+                step="1"
+                value={budget}
+                onChange={(event) => setBudget(Number(event.target.value))}
+              />
+              <strong>€</strong>
+            </div>
+
+            <p className="muted">
+              Määritä viikon ruokaostoksiin käytettävä summa.
+            </p>
           </div>
 
-          <label htmlFor="diet">Ruokavalio</label>
-          <select
-            id="diet"
-            value={diet}
-            onChange={(event) => setDiet(event.target.value)}
-          >
-            <option value="all">Normaali ruokavalio</option>
-            <option value="vegetarian">Kasvisruokavalio</option>
-            <option value="vegan">Vegaaninen</option>
-            <option value="lactoseFree">Laktoositon</option>
-            <option value="glutenFree">Gluteeniton</option>
-          </select>
+          <div className="planning-field">
+            <label htmlFor="diet">Ruokavalio</label>
 
+            <select
+              id="diet"
+              value={diet}
+              onChange={(event) => setDiet(event.target.value)}
+            >
+              <option value="all">Normaali ruokavalio</option>
+              <option value="vegetarian">Kasvisruokavalio</option>
+              <option value="vegan">Vegaaninen</option>
+              <option value="lactoseFree">Laktoositon</option>
+              <option value="glutenFree">Gluteeniton</option>
+            </select>
+
+            <p className="muted">Valitse itsellesi sopiva ruokavalio.</p>
+          </div>
         </div>
-      </header>
+      </section>
 
       <section className="summary">
         <div className="summary-card">
@@ -1017,7 +1263,7 @@ useEffect(() => {
           <button className="primary" onClick={suggestWeek}>
             Arvo viikon ateriat
           </button>
-                    <button className="secondary" onClick={clearWeek}>
+          <button className="secondary" onClick={clearWeek}>
             Tyhjennä viikko
           </button>
         </div>
@@ -1033,11 +1279,9 @@ useEffect(() => {
         {days.map((day) => {
           const dayPlan = plan[day.key] ?? {};
           const dailyCalories = mealTypes.reduce((total, type) => {
-  const meal = meals.find(
-    (meal) => meal.id === dayPlan[type.id]
-  );
-  return total + (meal?.kcal ?? 0);
-}, 0);
+            const meal = meals.find((meal) => meal.id === dayPlan[type.id]);
+            return total + (meal?.kcal ?? 0);
+          }, 0);
 
           return (
             <article className="day" key={day.key}>
@@ -1059,7 +1303,10 @@ useEffect(() => {
 
                   return (
                     <div className="meal-slot" key={type.id}>
-                      <label className="slot-label" htmlFor={`${day.key}-${type.id}`}>
+                      <label
+                        className="slot-label"
+                        htmlFor={`${day.key}-${type.id}`}
+                      >
                         <span aria-hidden="true">{type.icon}</span>
                         {type.label}
                       </label>
@@ -1067,13 +1314,18 @@ useEffect(() => {
                       {selected ? (
                         <div className="selected-meal">
                           <strong>{selected.name}</strong>
-                          <span>{selected.kcal} kcal · 300 g</span>
-                          <button
-                            className="text-button"
-                            onClick={() => removeMeal(day.key, type.id)}
-                          >
-                            Poista
-                          </button>
+
+                          <div className="meal-info">
+                            <span>{selected.kcal} kcal · 300 g</span>
+
+                            <button
+                              type="button"
+                              className="text-button"
+                              onClick={() => removeMeal(day.key, type.id)}
+                            >
+                              Poista
+                            </button>
+                          </div>
                         </div>
                       ) : (
                         <p className="empty">Ei valittua ateriaa</p>
@@ -1090,7 +1342,7 @@ useEffect(() => {
                         <option value="">Valitse ruoka</option>
                         {mealsForType(type.id, diet).map((meal) => (
                           <option key={meal.id} value={meal.id}>
-                            {meal.name} · {meal.kcal} kcal
+                            {meal.name}
                           </option>
                         ))}
                       </select>
@@ -1098,202 +1350,42 @@ useEffect(() => {
                   );
                 })}
               </div>
-                <div className="daily-calories">
-    <strong>Yhteensä: {dailyCalories} kcal</strong>
-  </div>
+              <div className="daily-calories">
+                <strong>Yhteensä: {dailyCalories} kcal</strong>
+              </div>
             </article>
           );
         })}
       </section>
 
-        <section className="task-section">
-  <h2>Arjenhallinta – tehtävät ja menot</h2>
-
-  <p className="muted">
-    Suunnittele tulevat menosi ja pidä arkesi järjestyksessä.
-  </p>
-
-  <div className="task-form">
-    <div className="task-field">
-      <label htmlFor="task-name">Tehtävän nimi</label>
-      <input
-        id="task-name"
-        type="text"
-        placeholder="Esim. saliharjoittelu"
-        value={taskName}
-        onChange={(e) => setTaskName(e.target.value)}
-      />
-    </div>
-
-    <div className="task-field">
-      <label htmlFor="task-date">Päivämäärä</label>
-      <input
-        id="task-date"
-        type="date"
-        value={taskDate}
-        onChange={(e) => setTaskDate(e.target.value)}
-      />
-    </div>
-
-    <div className="task-field">
-      <label htmlFor="task-time">Kellonaika</label>
-      <input
-        id="task-time"
-        type="time"
-        value={taskTime}
-        onChange={(e) => setTaskTime(e.target.value)}
-      />
-    </div>
-
-    <button
-      type="button"
-      className="primary"
-      onClick={addTask}
-    >
-      + Lisää tehtävä
-    </button>
-  </div>
-
-  <div className="task-list-heading">
-    <h3>Tehtävät ja menot</h3>
-    <span className="muted">{tasks.length} tehtävää</span>
-  </div>
-
-    {tasks.length === 0 && (
-  <p className="task-empty">
-    Ei vielä lisättyjä tehtäviä.
-  </p>
-)}
-
-<div className="task-list">
-  {[...tasks]
-    .sort((a, b) =>
-      (a.date + a.time).localeCompare(b.date + b.time)
-    )
-    .map((task) => (
-      <div
-        key={task.id}
-        className={`task-item ${task.done ? "task-done" : ""}`}
-      >
-        <input
-          type="checkbox"
-          aria-label={`Merkitse ${task.name} suoritetuksi`}
-          checked={task.done}
-          onChange={() => toggleTask(task.id)}
-        />
-
-        <div className="task-details">
-          <strong className="task-name">
-            {task.name}
-          </strong>
-
-          <span className="task-datetime">
-            {task.date.split("-").reverse().join(".")}
-            {task.time && ` klo ${task.time}`}
-          </span>
-
-          {task.done && (
-            <span className="task-status">
-              Suoritettu
-            </span>
-          )}
-        </div>
-
-        <button
-          type="button"
-          className="secondary task-delete"
-          onClick={() => deleteTask(task.id)}
-        >
-          Poista
-        </button>
-      </div>
-    ))}
-</div>
-      </section>
-      <section className="workout-section">
-  <button
-    type="button"
-    className="workout-toggle"
-    aria-expanded={workoutOpen}
-    onClick={() => setWorkoutOpen((current) => !current)}
-  >
-    <span>Saliohjelmat</span>
-    <span>{workoutOpen ? "▲" : "▼"}</span>
-  </button>
-
-  {workoutOpen && (
-    <div className="workout-content">
-      <p className="muted">
-        Valitse omaan viikkoosi sopiva saliohjelma.
-      </p>
-
-      <label htmlFor="workout-select">
-        Valitse saliohjelma
-      </label>
-
-      <select
-        id="workout-select"
-        value={selectedWorkout}
-        onChange={(event) => setSelectedWorkout(event.target.value)}
-      >
-        {workoutPrograms.map((program) => (
-          <option key={program.id} value={program.id}>
-            {program.name}
-          </option>
-        ))}
-      </select>
-
-      <div className="workout-days">
-        {workoutPrograms
-          .find((program) => program.id === selectedWorkout)
-          ?.days.map((day) => (
-            <div className="workout-day" key={day.name}>
-              <h3>{day.name}</h3>
-
-              <ul>
-                {day.exercises.map((exercise) => (
-                  <li key={exercise}>{exercise}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-      </div>
-
-      <p className="muted">
-        Muista lämmitellä ennen harjoittelua ja valitse
-        omaan kuntotasoosi sopivat painot.
-      </p>
-    </div>
-  )}
-</section>
       <section className="shopping">
         <div className="shopping-heading">
-  <div>
-    <h2>Ostoslista</h2>
-    <p className="muted">
-      Määrät lasketaan viikon aterioista ja pakkaukset pyöristetään
-      kokonaisiin pakkauksiin.
-    </p>
-  </div>
+          <div>
+            <h2>Ostoslista</h2>
+            <p className="muted">
+              Määrät lasketaan viikon aterioista ja pakkaukset pyöristetään
+              kokonaisiin pakkauksiin.
+            </p>
+          </div>
 
-  <div className="shopping-summary">
-    <strong className="basket-total">
-      {euro(basket.total)}
-    </strong>
+          <div className="shopping-summary">
+            <strong className="basket-total">{euro(basket.total)}</strong>
 
-    <button
-      type="button"
-      className="secondary"
-      onClick={copyShoppingList}
-      disabled={basket.items.length === 0}
-    >
-      Kopioi ostoslista
-    </button>
-  </div>
-</div>
+            <button
+              type="button"
+              className="secondary"
+              onClick={copyShoppingList}
+              disabled={basket.items.length === 0}
+            >
+              Kopioi ostoslista
+            </button>
+          </div>
+        </div>
 
         {basket.items.length === 0 ? (
-          <p className="empty">Valitse tai arvo aterioita, niin ostoslista muodostuu.</p>
+          <p className="empty">
+            Valitse tai arvo aterioita, niin ostoslista muodostuu.
+          </p>
         ) : (
           <div className="table-wrap">
             <table>
@@ -1430,11 +1522,154 @@ useEffect(() => {
         </div>
       </section>
 
+      <section className="task-section">
+        <h2>Arjenhallinta – tehtävät ja menot</h2>
+
+        <p className="muted">
+          Suunnittele tulevat menosi ja pidä arkesi järjestyksessä.
+        </p>
+
+        <div className="task-form">
+          <div className="task-field">
+            <label htmlFor="task-name">Tehtävän nimi</label>
+            <input
+              id="task-name"
+              type="text"
+              placeholder="Esim. saliharjoittelu"
+              value={taskName}
+              onChange={(e) => setTaskName(e.target.value)}
+            />
+          </div>
+
+          <div className="task-field">
+            <label htmlFor="task-date">Päivämäärä</label>
+            <input
+              id="task-date"
+              type="date"
+              value={taskDate}
+              onChange={(e) => setTaskDate(e.target.value)}
+            />
+          </div>
+
+          <div className="task-field">
+            <label htmlFor="task-time">Kellonaika</label>
+            <input
+              id="task-time"
+              type="time"
+              value={taskTime}
+              onChange={(e) => setTaskTime(e.target.value)}
+            />
+          </div>
+
+          <button type="button" className="primary" onClick={addTask}>
+            + Lisää tehtävä
+          </button>
+        </div>
+
+        <div className="task-list-heading">
+          <h3>Tehtävät ja menot</h3>
+          <span className="muted">{tasks.length} tehtävää</span>
+        </div>
+
+        {tasks.length === 0 && (
+          <p className="task-empty">Ei vielä lisättyjä tehtäviä.</p>
+        )}
+
+        <div className="task-list">
+          {[...tasks]
+            .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
+            .map((task) => (
+              <div
+                key={task.id}
+                className={`task-item ${task.done ? "task-done" : ""}`}
+              >
+                <input
+                  type="checkbox"
+                  aria-label={`Merkitse ${task.name} suoritetuksi`}
+                  checked={task.done}
+                  onChange={() => toggleTask(task.id)}
+                />
+
+                <div className="task-details">
+                  <strong className="task-name">{task.name}</strong>
+
+                  <span className="task-datetime">
+                    {task.date.split("-").reverse().join(".")}
+                    {task.time && ` klo ${task.time}`}
+                  </span>
+
+                  {task.done && <span className="task-status">Suoritettu</span>}
+                </div>
+
+                <button
+                  type="button"
+                  className="secondary task-delete"
+                  onClick={() => deleteTask(task.id)}
+                >
+                  Poista
+                </button>
+              </div>
+            ))}
+        </div>
+      </section>
+
+      <section className="workout-section">
+        <button
+          type="button"
+          className="workout-toggle"
+          aria-expanded={workoutOpen}
+          onClick={() => setWorkoutOpen((current) => !current)}
+        >
+          <span>Saliohjelmat</span>
+          <span>{workoutOpen ? "▲" : "▼"}</span>
+        </button>
+
+        {workoutOpen && (
+          <div className="workout-content">
+            <p className="muted">Valitse omaan viikkoosi sopiva saliohjelma.</p>
+
+            <label htmlFor="workout-select">Valitse saliohjelma</label>
+
+            <select
+              id="workout-select"
+              value={selectedWorkout}
+              onChange={(event) => setSelectedWorkout(event.target.value)}
+            >
+              {workoutPrograms.map((program) => (
+                <option key={program.id} value={program.id}>
+                  {program.name}
+                </option>
+              ))}
+            </select>
+
+            <div className="workout-days">
+              {workoutPrograms
+                .find((program) => program.id === selectedWorkout)
+                ?.days.map((day) => (
+                  <div className="workout-day" key={day.name}>
+                    <h3>{day.name}</h3>
+
+                    <ul>
+                      {day.exercises.map((exercise) => (
+                        <li key={exercise}>{exercise}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+            </div>
+
+            <p className="muted">
+              Muista lämmitellä ennen harjoittelua ja valitse omaan kuntotasoosi
+              sopivat painot.
+            </p>
+          </div>
+        )}
+      </section>
       <p className="disclaimer">
-        Hinnat ja ainesosamäärät ovat muokattavia demoarvioita, eivät vahvistettuja
-        kauppahintoja tai tarkkoja reseptejä. Kalorimäärät ovat aiemmasta
-        Fineli-listasta kerrottuina 300 grammalle. Todelliset hinnat ja
-        annoskoostumukset voivat poiketa.
+        Hinnat ja ainesosamäärät ovat muokattavia demoarvioita, eivät
+        vahvistettuja kauppahintoja tai tarkkoja reseptejä. Kalorimäärät ovat
+        aiemmasta Fineli-listasta kerrottuina 300 grammalle. Todelliset hinnat
+        ja annoskoostumukset voivat poiketa.
       </p>
     </main>
   );
