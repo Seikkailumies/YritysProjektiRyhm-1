@@ -614,3 +614,247 @@ tbody tr:last-child td {
   flex-direction: column;
   gap: 0.15rem;
 }
+
+/* Saliohjelmat */
+
+.workout-section {
+  background: #ffffff;
+  border: 1px solid #e0e5df;
+  border-radius: 16px;
+  margin: 20px 0;
+  overflow: hidden;
+}
+
+.workout-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.workout-toggle:hover {
+  background: #f3f6f1;
+}
+
+.workout-content {
+  padding: 0 20px 20px;
+}
+
+.workout-content label {
+  display: block;
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+
+.workout-content select {
+  width: 100%;
+  max-width: 450px;
+  padding: 12px;
+  border: 1px solid #dce3dc;
+  border-radius: 8px;
+  background: #ffffff;
+  color: inherit;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.workout-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.workout-day {
+  background: #f3f6f1;
+  border: 1px solid #e0e5df;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.workout-day h3 {
+  font-size: 16px;
+  margin: 0 0 12px;
+  color: #2d694f;
+}
+
+.workout-day ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.workout-day li {
+  padding: 5px 0;
+}
+
+/* Arjenhallinta */
+
+.task-section {
+  background: #ffffff;
+  border: 1px solid #e0e5df;
+  border-radius: 16px;
+  padding: 22px;
+  margin: 20px 0;
+}
+
+.task-section h2 {
+  margin: 0 0 8px;
+}
+
+.task-form {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.task-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.task-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.task-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 12px;
+  border: 1px solid #dce3dc;
+  border-radius: 8px;
+  background: #ffffff;
+  color: inherit;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.task-field input:focus {
+  outline: 2px solid #2d694f;
+  outline-offset: 1px;
+}
+
+.task-form button {
+  min-height: 44px;
+}
+
+.task-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #e0e5df;
+  padding-top: 20px;
+  margin-bottom: 16px;
+}
+
+.task-list-heading h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #f3f6f1;
+  border: 1px solid #e0e5df;
+  border-radius: 12px;
+}
+
+.task-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: #2d694f;
+  cursor: pointer;
+}
+
+.task-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+
+.task-name {
+  font-size: 16px;
+}
+
+.task-datetime {
+  font-size: 14px;
+  color: #68756d;
+}
+
+.task-status {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2d694f;
+}
+
+.task-done .task-name {
+  text-decoration: line-through;
+  color: #68756d;
+}
+
+.task-delete {
+  flex-shrink: 0;
+}
+
+.task-empty {
+  padding: 24px;
+  text-align: center;
+  color: #68756d;
+  background: #f3f6f1;
+  border-radius: 12px;
+}
+
+@media (max-width: 800px) {
+  .task-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .task-field:first-child,
+  .task-form button {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-form {
+    grid-template-columns: 1fr;
+  }
+
+  .task-section {
+    padding: 16px;
+  }
+
+  .task-item {
+    gap: 10px;
+    padding: 12px;
+  }
+}

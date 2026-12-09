@@ -40,7 +40,134 @@ const products = {
   mince: { name: "Sika-nautajauheliha", pack: 400, price: 4.49 },
   soySauce: { name: "Soijakastike", pack: 150, price: 1.49 },
 };
-
+const workoutPrograms = [
+  {
+    id: "full-body",
+    name: "Koko kehon ohjelma (2 kertaa viikossa)",
+    days: [
+      {
+        name: "Maanantai ja torstai",
+        exercises: [
+          "Jalkakyykky – 3 x 10",
+          "Penkkipunnerrus – 3 x 10",
+          "Ylätalja – 3 x 12",
+          "Pystypunnerrus – 3 x 10",
+          "Reisikoukistus – 3 x 12",
+          "Vatsarutistus – 3 x 15",
+        ],
+      },
+    ],
+  },
+  {
+    id: "two-split",
+    name: "2-jakoinen ohjelma (4 kertaa viikossa)",
+    days: [
+      {
+        name: "Maanantai ja torstai – Ylävartalo",
+        exercises: [
+          "Penkkipunnerrus – 3 x 10",
+          "Kulmasoutu – 3 x 10",
+          "Ylätalja – 3 x 12",
+          "Pystypunnerrus – 3 x 10",
+          "Hauiskääntö – 3 x 12",
+          "Ojentajapunnerrus – 3 x 12",
+        ],
+      },
+      {
+        name: "Tiistai ja perjantai – Alavartalo",
+        exercises: [
+          "Jalkakyykky – 3 x 10",
+          "Jalkaprässi – 3 x 12",
+          "Romanialainen maastaveto – 3 x 10",
+          "Reisikoukistus – 3 x 12",
+          "Pohjenousu – 3 x 15",
+          "Vatsarutistus – 3 x 15",
+        ],
+      },
+    ],
+  },
+  {
+    id: "three-split",
+    name: "3-jakoinen ohjelma (3 kertaa viikossa)",
+    days: [
+      {
+        name: "Maanantai – Rinta, olkapäät ja ojentajat",
+        exercises: [
+          "Penkkipunnerrus – 3 x 10",
+          "Vinopenkkipunnerrus – 3 x 10",
+          "Pystypunnerrus – 3 x 10",
+          "Vipunostot sivulle – 3 x 12",
+          "Ojentajapunnerrus – 3 x 12",
+        ],
+      },
+      {
+        name: "Keskiviikko – Selkä ja hauis",
+        exercises: [
+          "Ylätalja – 3 x 12",
+          "Kulmasoutu – 3 x 10",
+          "Alatalja – 3 x 12",
+          "Face pull – 3 x 15",
+          "Hauiskääntö – 3 x 12",
+        ],
+      },
+      {
+        name: "Perjantai – Jalat ja vatsa",
+        exercises: [
+          "Jalkakyykky – 3 x 10",
+          "Jalkaprässi – 3 x 12",
+          "Reisikoukistus – 3 x 12",
+          "Pohjenousu – 3 x 15",
+          "Vatsarutistus – 3 x 15",
+        ],
+      },
+    ],
+  },
+  {
+    id: "four-split",
+    name: "4-jakoinen ohjelma (4 kertaa viikossa)",
+    days: [
+      {
+        name: "Maanantai – Rinta ja ojentajat",
+        exercises: [
+          "Penkkipunnerrus – 3 x 10",
+          "Vinopenkkipunnerrus – 3 x 10",
+          "Ristikkäistalja – 3 x 12",
+          "Ojentajapunnerrus – 3 x 12",
+        ],
+      },
+      {
+        name: "Tiistai – Selkä ja hauis",
+        exercises: [
+          "Ylätalja – 3 x 12",
+          "Kulmasoutu – 3 x 10",
+          "Alatalja – 3 x 12",
+          "Hauiskääntö – 3 x 12",
+          "Vasarakääntö – 3 x 12",
+        ],
+      },
+      {
+        name: "Torstai – Jalat",
+        exercises: [
+          "Jalkakyykky – 3 x 10",
+          "Jalkaprässi – 3 x 12",
+          "Romanialainen maastaveto – 3 x 10",
+          "Reisikoukistus – 3 x 12",
+          "Pohjenousu – 3 x 15",
+        ],
+      },
+      {
+        name: "Perjantai – Olkapäät ja vatsa",
+        exercises: [
+          "Pystypunnerrus – 3 x 10",
+          "Vipunostot sivulle – 3 x 12",
+          "Face pull – 3 x 15",
+          "Vatsarutistus – 3 x 15",
+          "Lankku – 3 x 30 sekuntia",
+        ],
+      },
+    ],
+  },
+];
 const meals = [
   { id: "vegan-oatmeal", name: "Vegaaninen banaanipuuro", kcal: 290, ingredients: { oats: 50, banana: 100, salt: 1 } },
   { id: "vegan-mango-smoothie", name: "Vegaaninen mangosmoothie", kcal: 220, ingredients: { mango: 100, banana: 100, pineappleJuice: 150 } },
@@ -252,7 +379,15 @@ export default function App() {
 const [taskName, setTaskName] = useState("");
 const [taskDate, setTaskDate] = useState("");
 const [taskTime, setTaskTime] = useState("");
+const [workoutOpen, setWorkoutOpen] = useState(false);
 
+const [selectedWorkout, setSelectedWorkout] = useState(() => {
+  return localStorage.getItem("selectedWorkout") || "full-body";
+});
+
+useEffect(() => {
+  localStorage.setItem("selectedWorkout", selectedWorkout);
+}, [selectedWorkout]);
 useEffect(() => {
   localStorage.setItem("dailyTasks", JSON.stringify(tasks));
 }, [tasks]);
@@ -971,70 +1106,166 @@ useEffect(() => {
         })}
       </section>
 
-            <section className="shopping">
-        <h2>Arjenhallinta – tehtävät ja menot</h2>
+        <section className="task-section">
+  <h2>Arjenhallinta – tehtävät ja menot</h2>
 
-        <div className="actions">
-          <input
-            type="text"
-            placeholder="Tehtävän nimi"
-            aria-label="Tehtävän nimi"
-            value={taskName}
-            onChange={(e) => setTaskName(e.target.value)}
-          />
+  <p className="muted">
+    Suunnittele tulevat menosi ja pidä arkesi järjestyksessä.
+  </p>
 
-          <input
-            type="date"
-            aria-label="Päivämäärä"
-            value={taskDate}
-            onChange={(e) => setTaskDate(e.target.value)}
-          />
+  <div className="task-form">
+    <div className="task-field">
+      <label htmlFor="task-name">Tehtävän nimi</label>
+      <input
+        id="task-name"
+        type="text"
+        placeholder="Esim. saliharjoittelu"
+        value={taskName}
+        onChange={(e) => setTaskName(e.target.value)}
+      />
+    </div>
 
-          <input
-            type="time"
-            aria-label="Kellonaika"
-            value={taskTime}
-            onChange={(e) => setTaskTime(e.target.value)}
-          />
+    <div className="task-field">
+      <label htmlFor="task-date">Päivämäärä</label>
+      <input
+        id="task-date"
+        type="date"
+        value={taskDate}
+        onChange={(e) => setTaskDate(e.target.value)}
+      />
+    </div>
 
-          <button className="primary" onClick={addTask}>
-            Lisää tehtävä
-          </button>
+    <div className="task-field">
+      <label htmlFor="task-time">Kellonaika</label>
+      <input
+        id="task-time"
+        type="time"
+        value={taskTime}
+        onChange={(e) => setTaskTime(e.target.value)}
+      />
+    </div>
+
+    <button
+      type="button"
+      className="primary"
+      onClick={addTask}
+    >
+      + Lisää tehtävä
+    </button>
+  </div>
+
+  <div className="task-list-heading">
+    <h3>Tehtävät ja menot</h3>
+    <span className="muted">{tasks.length} tehtävää</span>
+  </div>
+
+    {tasks.length === 0 && (
+  <p className="task-empty">
+    Ei vielä lisättyjä tehtäviä.
+  </p>
+)}
+
+<div className="task-list">
+  {[...tasks]
+    .sort((a, b) =>
+      (a.date + a.time).localeCompare(b.date + b.time)
+    )
+    .map((task) => (
+      <div
+        key={task.id}
+        className={`task-item ${task.done ? "task-done" : ""}`}
+      >
+        <input
+          type="checkbox"
+          aria-label={`Merkitse ${task.name} suoritetuksi`}
+          checked={task.done}
+          onChange={() => toggleTask(task.id)}
+        />
+
+        <div className="task-details">
+          <strong className="task-name">
+            {task.name}
+          </strong>
+
+          <span className="task-datetime">
+            {task.date.split("-").reverse().join(".")}
+            {task.time && ` klo ${task.time}`}
+          </span>
+
+          {task.done && (
+            <span className="task-status">
+              Suoritettu
+            </span>
+          )}
         </div>
 
-        {tasks.length === 0 && (
-          <p>Ei vielä lisättyjä tehtäviä.</p>
-        )}
+        <button
+          type="button"
+          className="secondary task-delete"
+          onClick={() => deleteTask(task.id)}
+        >
+          Poista
+        </button>
+      </div>
+    ))}
+</div>
+      </section>
+      <section className="workout-section">
+  <button
+    type="button"
+    className="workout-toggle"
+    aria-expanded={workoutOpen}
+    onClick={() => setWorkoutOpen((current) => !current)}
+  >
+    <span>Saliohjelmat</span>
+    <span>{workoutOpen ? "▲" : "▼"}</span>
+  </button>
 
-        {[...tasks]
-          .sort((a, b) =>
-            (a.date + a.time).localeCompare(b.date + b.time)
-          )
-          .map((task) => (
-            <div key={task.id} className="actions">
-              <input
-                type="checkbox"
-                aria-label={`Merkitse ${task.name} suoritetuksi`}
-                checked={task.done}
-                onChange={() => toggleTask(task.id)}
-              />
+  {workoutOpen && (
+    <div className="workout-content">
+      <p className="muted">
+        Valitse omaan viikkoosi sopiva saliohjelma.
+      </p>
 
-              <span style={{
-                textDecoration: task.done ? "line-through" : "none"
-              }}>
-                {task.name} – {task.date} {task.time}
-              </span>
+      <label htmlFor="workout-select">
+        Valitse saliohjelma
+      </label>
 
-              <button
-                className="secondary"
-                onClick={() => deleteTask(task.id)}
-              >
-                Poista
-              </button>
+      <select
+        id="workout-select"
+        value={selectedWorkout}
+        onChange={(event) => setSelectedWorkout(event.target.value)}
+      >
+        {workoutPrograms.map((program) => (
+          <option key={program.id} value={program.id}>
+            {program.name}
+          </option>
+        ))}
+      </select>
+
+      <div className="workout-days">
+        {workoutPrograms
+          .find((program) => program.id === selectedWorkout)
+          ?.days.map((day) => (
+            <div className="workout-day" key={day.name}>
+              <h3>{day.name}</h3>
+
+              <ul>
+                {day.exercises.map((exercise) => (
+                  <li key={exercise}>{exercise}</li>
+                ))}
+              </ul>
             </div>
           ))}
-      </section>
+      </div>
 
+      <p className="muted">
+        Muista lämmitellä ennen harjoittelua ja valitse
+        omaan kuntotasoosi sopivat painot.
+      </p>
+    </div>
+  )}
+</section>
       <section className="shopping">
         <div className="shopping-heading">
           <div>
